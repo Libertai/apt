@@ -4,26 +4,26 @@ Hash: SHA256
 Origin: LibertAI
 Label: LibertAI
 Codename: stable
-Date: Sat, 31 Oct 2026 00:16:43 UTC
+Date: Mon, 30 Nov 2026 16:53:14 UTC
 Architectures: amd64
 Components: main
 Description: LibertAI CLI packages
 MD5Sum:
- 5b1dee684130b28f557181f9426bf41b 37321 main/binary-amd64/Packages
- 181757aec800c68b11fb77c169ac0184 14886 main/binary-amd64/Packages.gz
+ 4be75ac581e484e0a29900f6438e1b63 37321 main/binary-amd64/Packages
+ d9eb6905dc567db7b88d610fc67585ba 14880 main/binary-amd64/Packages.gz
  b9ef2eb67992bd0d381d5e82a6da67b4 104 main/binary-amd64/Release
 SHA1:
- b0f7336bffc5d7893bfd533bb9627e3d009dd427 37321 main/binary-amd64/Packages
- 173d7427289a9ef9af247b9f01856c648f33e3de 14886 main/binary-amd64/Packages.gz
+ d75fe9067da9792573b1041fec0726b6fde92319 37321 main/binary-amd64/Packages
+ 914689c1b8dfef3c6e62698d7353b0025da76622 14880 main/binary-amd64/Packages.gz
  c5e5321dbdcdb910310a77174a9616d889cf9386 104 main/binary-amd64/Release
 SHA256:
- 7d520eea87332af3e36a6a9e9108c74b20cd884ebe6386389a9b9e926df30c78 37321 main/binary-amd64/Packages
- bc5494329079a3e60f0c0e5bca2545a19926e5f64c3c8884e77251366e123c3c 14886 main/binary-amd64/Packages.gz
+ 8538a65b307f36e2d53465e07b1732a42b954ccf1fc4041af00df5e787dacf5e 37321 main/binary-amd64/Packages
+ 7a64a029d292c969843e234e9195344413f414628de4d04ee57d3ac268ef61cb 14880 main/binary-amd64/Packages.gz
  d1e5767465a49445d56cae983a09abf6ffae97bf2b05b4310bb9a960831bd8ec 104 main/binary-amd64/Release
 -----BEGIN PGP SIGNATURE-----
 
-iHUEARYIAB0WIQT6sofPljbUveyOY48o+6Ytni22pwUCauUzawAKCRAo+6Ytni22
-p+MyAQDw5Z6v15Hf5VPErciAbJR8p8EnM/jAU4k7v+jhtRY8zQEAw10M48G4N9ZN
-7oE+rjsPOiuEiJq0EBkS1rut3UZ//wg=
-=GDKi
+iHUEARYIAB0WIQT6sofPljbUveyOY48o+6Ytni22pwUCaw2p+gAKCRAo+6Ytni22
+p9ShAP0coEWcBX/MtQPhDjuQ2wAtGQmdRH64B03e/rO4uDSIcQD+OZ+vjjOuG/9p
+WRIuMjQ1TlVYiSgqvdh0ZsN+2Z0vBg4=
+=sAbV
 -----END PGP SIGNATURE-----

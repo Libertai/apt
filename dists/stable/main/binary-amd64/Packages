@@ -1,17 +1,17 @@
 Package: libertai-cli
-Version: 0.6.2-1
+Version: 0.6.3-1
 Architecture: amd64
 Homepage: https://libertai.io
 Maintainer: LibertAI <contact@libertai.io>
-Installed-Size: 44932
+Installed-Size: 44856
 Depends: libc6 (>= 2.34), libssl3 (>= 3.0.0~~alpha1)
 Priority: optional
 Section: utils
-Filename: pool/main/libe/libertai-cli/libertai-cli_0.6.2-1_amd64.deb
-Size: 12648232
-SHA256: ab8bd1b71ed3042a4334849dc9181143ef61e8048119bf3370b46ea6de082088
-SHA1: fef34b5180d218965f0e1c785d00c5365bf49679
-MD5sum: 4f1cd01bf18e71ca48fc5c431d56b372
+Filename: pool/main/libe/libertai-cli/libertai-cli_0.6.3-1_amd64.deb
+Size: 12704700
+SHA256: 6e6c1461a55db1c256840f5e09a8a55d4fc7d5649a8e2cdb616ca1da23846003
+SHA1: 1f4000ea88344bab8ef90cd06f5c767d3333ce19
+MD5sum: 5851d699cd0e1e6de0e2d83255677108
 Description: Command-line tool for LibertAI: inference, image generation, and launching
  agent tools (Claude Code, OpenCode, Aider) with LibertAI as the backend.
  # libertai
