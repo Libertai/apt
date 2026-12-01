@@ -1,17 +1,17 @@
 Package: libertai-cli
-Version: 0.6.3-1
+Version: 0.6.4-1
 Architecture: amd64
 Homepage: https://libertai.io
 Maintainer: LibertAI <contact@libertai.io>
-Installed-Size: 44856
-Depends: libc6 (>= 2.34), libssl3 (>= 3.0.0~~alpha1)
+Installed-Size: 56290
+Depends: libc6 (>= 2.35), libssl3 (>= 3.0.0~~alpha1)
 Priority: optional
 Section: utils
-Filename: pool/main/libe/libertai-cli/libertai-cli_0.6.3-1_amd64.deb
-Size: 12704700
-SHA256: 6e6c1461a55db1c256840f5e09a8a55d4fc7d5649a8e2cdb616ca1da23846003
-SHA1: 1f4000ea88344bab8ef90cd06f5c767d3333ce19
-MD5sum: 5851d699cd0e1e6de0e2d83255677108
+Filename: pool/main/libe/libertai-cli/libertai-cli_0.6.4-1_amd64.deb
+Size: 15435884
+SHA256: 20cbe5a7dbeddf7dd94b98b56183eefe560373936e2e564e7e6967e1afa75826
+SHA1: 59758f849af5623b5220ad4909d3e36823a2f8ef
+MD5sum: b5193c8fb161c3932b86744f15023c5c
 Description: Command-line tool for LibertAI: inference, image generation, and launching
  agent tools (Claude Code, OpenCode, Aider) with LibertAI as the backend.
  # libertai
@@ -142,24 +142,22 @@ Description: Command-line tool for LibertAI: inference, image generation, and la
  (which catch a model repeating the same failing call) and path-safety checks
  (which refuse writes to sensitive paths outside the safe root).
  .
- ### Permission modes and approvals
+ ### Permissions and approvals
  .
- Four modes, cycled with `Shift+Tab` or set with `/mode` — or up front with
- `--mode normal|accept-edits|plan` (`--plan` is shorthand for the last):
+ Tool permissions come from the engine's `permission` config, in
+ `opencode.json` in the project or in the global config dir
+ (`~/.config/alforria/`, or `~/.config/opencode/` for an install that still
+ shares OpenCode's). **By default most tools run without asking, `bash`,
+ `edit` and `write` included.** Set a tool to `"ask"` to get an approval
+ prompt (allow once, allow always, or reject), or to `"deny"` to block it:
  .
- - **normal** — read-only tools run freely; `bash`, `write`, `edit`, and
-   `hashline_edit` prompt with a preview. You can allow once, allow always
-   (a rule saved to disk; clear it with `/forget`), or deny with a reason
-   that is fed back to the model so it can course-correct.
- - **accept-edits** — file edits auto-apply; `bash` still prompts.
- - **plan** — every mutating tool is auto-denied. The agent can only read,
-   grep, find, and list. Good for "tell me what you'd do" turns.
- - **bypass** — `--dangerously-skip-permissions` (or
-   `LIBERTAI_DANGEROUSLY_SKIP_PERMISSIONS=1`) auto-allows everything. This
-   is genuinely dangerous: the model can run any command and rewrite any
-   file with no gate. It is refused outright in `--print`, `--bg`, and
-   background teammates unless you have already accepted the risk once in
-   an interactive session (a consent sentinel is written then).
+ ```json
+ { "permission": { "bash": "ask", "edit": "ask" } }
+ ```
+ .
+ `--dangerously-skip-permissions` (or `LIBERTAI_DANGEROUSLY_SKIP_PERMISSIONS=1`)
+ approves every call that would ask, in the TUI and in `--print` alike. The
+ model can then run any command and rewrite any file with no gate.
  .
  An optional second-opinion layer (`libertai config set
  smart_approval_enabled true`) asks a small fast model to pre-judge each
@@ -403,9 +401,12 @@ Description: Command-line tool for LibertAI: inference, image generation, and la
  ### Headless use
  .
  `--print` / `-p` runs a single turn with no TUI and no interactive prompts.
- Assistant text streams to stdout; turn and tool noise goes to stderr. Any
- tool call not already covered by a saved allow rule is auto-denied rather
- than prompting, so scripts never hang. The prompt comes from the trailing
+ Assistant text streams to stdout; turn and tool noise goes to stderr. A
+ tool call that would ask for approval is rejected instead, so scripts never
+ hang; a one-shot prompt without `-p` behaves the same. With the default
+ permissions that rejects nothing: `bash`, `edit` and `write` run unprompted
+ unless you set them to `"ask"` or `"deny"` (see above). The prompt comes from
+ the trailing
  args, from piped stdin, or both (stdin becomes context above the args).
  .
  ```sh
@@ -790,10 +791,12 @@ Description: Command-line tool for LibertAI: inference, image generation, and la
    `bash` tool runs under `--sandbox=off` inherits that environment.
    `--sandbox=strict` runs bwrap with `--clearenv`, so the sandboxed shell
    sees only `PATH`, `HOME` (pointed at the cwd), `TERM`, and `LANG`.
- - The agent runs shell commands on your machine. Default `--sandbox=off`
-   means `bash` has your privileges; `--sandbox=strict` (Linux) confines it.
-   `--dangerously-skip-permissions` removes the approval gate entirely —
-   treat it as "I have read the diff of everything this session will do".
+ - The agent runs shell commands on your machine with your privileges, and
+   by default without asking (see [Permissions and
+ approvals](#permissions-and-approvals)).
+   `--dangerously-skip-permissions` also approves whatever you set to
+   `"ask"` — treat it as "I have read the diff of everything this session
+   will do".
  - MCP servers and hooks you configure execute arbitrary local commands with
    your privileges. Only configure ones you trust.
  - The `account_base` the account commands talk to is user-configurable — if

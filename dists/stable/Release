@@ -1,19 +1,19 @@
 Origin: LibertAI
 Label: LibertAI
 Codename: stable
-Date: Mon, 30 Nov 2026 16:53:14 UTC
+Date: Tue, 01 Dec 2026 18:07:12 UTC
 Architectures: amd64
 Components: main
 Description: LibertAI CLI packages
 MD5Sum:
- 4be75ac581e484e0a29900f6438e1b63 37321 main/binary-amd64/Packages
- d9eb6905dc567db7b88d610fc67585ba 14880 main/binary-amd64/Packages.gz
+ e9fb9aa5fdfe281ef29c10cd8bfdb188 37169 main/binary-amd64/Packages
+ c9a99f3d27f598e35145e3e63dbee1c2 14809 main/binary-amd64/Packages.gz
  b9ef2eb67992bd0d381d5e82a6da67b4 104 main/binary-amd64/Release
 SHA1:
- d75fe9067da9792573b1041fec0726b6fde92319 37321 main/binary-amd64/Packages
- 914689c1b8dfef3c6e62698d7353b0025da76622 14880 main/binary-amd64/Packages.gz
+ 8a64f653120f120c8e1dd1709167336027b52580 37169 main/binary-amd64/Packages
+ 38e94f43b2dffe1318c969447eb44c88a54380d4 14809 main/binary-amd64/Packages.gz
  c5e5321dbdcdb910310a77174a9616d889cf9386 104 main/binary-amd64/Release
 SHA256:
- 8538a65b307f36e2d53465e07b1732a42b954ccf1fc4041af00df5e787dacf5e 37321 main/binary-amd64/Packages
- 7a64a029d292c969843e234e9195344413f414628de4d04ee57d3ac268ef61cb 14880 main/binary-amd64/Packages.gz
+ 6f3acedbfff5929ccfc9f9c2a22bef03b7606804478548ac93f619e2f48f40e5 37169 main/binary-amd64/Packages
+ 65b6ab4c8cc1bda8dc63766ecffffa8e69e147086ef9fa52cbdf1330c3e35bb4 14809 main/binary-amd64/Packages.gz
  d1e5767465a49445d56cae983a09abf6ffae97bf2b05b4310bb9a960831bd8ec 104 main/binary-amd64/Release
